@@ -69,5 +69,8 @@ public class Enseignant extends Personne {
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
        servicesPrevus.add(new ServicePrevu(this, ue, volumeCM, volumeTD, volumeTP));
     }
+    public void AjouteIntervention(){
+        
+    }
 
 }
