@@ -1,7 +1,8 @@
-import java.util.ArrayList;
-import java.util.List;
+package champollion;
 
-import champollion.Intervention;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Salle {
     private String intitule;

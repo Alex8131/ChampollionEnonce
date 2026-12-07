@@ -9,7 +9,8 @@ import java.util.List;
  */
 public class Enseignant extends Personne {
     private List<ServicePrevu> servicesPrevus = new ArrayList<>();
-    // TODO : rajouter les autres méthodes présentes dans le diagramme UML
+    private List<Intervention> interventionsPlanifiees = new ArrayList<>();
+
 
     public Enseignant(String nom, String email) {
         super(nom, email);
@@ -69,8 +70,46 @@ public class Enseignant extends Personne {
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
        servicesPrevus.add(new ServicePrevu(this, ue, volumeCM, volumeTD, volumeTP));
     }
-    public void AjouteIntervention(){
-        
+    public int resteAPlanifier(UE ue, TypeIntervention type) {
+        if (ue == null || type == null) {
+            return 0;
+        }
+
+        int volumePrevu = 0;
+        for (ServicePrevu service : servicesPrevus) {
+            if (ue.equals(service.getUe())) {
+                switch (type) {
+                    case CM -> volumePrevu += service.getVolumeCM();
+                    case TD -> volumePrevu += service.getVolumeTD();
+                    case TP -> volumePrevu += service.getVolumeTP();
+                }
+            }
+        }
+
+        int dejaPlanifie = 0;
+        for (Intervention inter : interventionsPlanifiees) {
+            if (!inter.isAnnulee()
+                && ue.equals(inter.getMatiere())
+                && type == inter.getType()) {
+                dejaPlanifie += inter.getDuree();
+            }
+        }
+
+        return volumePrevu - dejaPlanifie;
+    }
+    public void ajouteIntervention(Intervention inter) {
+        if (inter == null) {
+            throw new IllegalArgumentException("L'intervention ne peut pas être nulle.");
+        }
+
+        int reste = resteAPlanifier(inter.getMatiere(), inter.getType());
+        if (inter.getDuree() > reste) {
+            throw new IllegalArgumentException(
+                "Dépassement du service prévu : reste " + reste + "h, demandé " + inter.getDuree() + "h."
+            );
+        }
+
+        interventionsPlanifiees.add(inter);
     }
 
 }

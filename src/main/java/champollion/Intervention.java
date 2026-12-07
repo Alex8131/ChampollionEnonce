@@ -22,4 +22,56 @@ public class Intervention {
         this.intervenant = intervenant;
         this.type = type;
     }
+    public Date getDebut() {
+        return debut;
+    }
+
+    public void setDebut(Date debut) {
+        this.debut = debut;
+    }
+
+    public int getDuree() {
+        return duree;
+    }
+
+    public void setDuree(int duree) {
+        this.duree = duree;
+    }
+
+    public boolean isAnnulee() {
+        return annulee;
+    }
+
+    public void setAnnulee(boolean annulee) {
+        this.annulee = annulee;
+    }
+
+    public int getHeureDebut() {
+        return heureDebut;
+    }
+
+    public void setHeureDebut(int heureDebut) {
+        this.heureDebut = heureDebut;
+    }
+
+    public TypeIntervention getType() {
+        return type;
+    }
+
+    public void setType(TypeIntervention type) {
+        this.type = type;
+    }
+
+    // Getters uniquement pour les associations {readOnly}
+    public Salle getLieu() {
+        return lieu;
+    }
+
+    public UE getMatiere() {
+        return matiere;
+    }
+
+    public Enseignant getIntervenant() {
+        return intervenant;
+    }
 }
