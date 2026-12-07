@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 
+import champollion.Intervention;
+
 public class Salle {
     private String intitule;
     private int capacite;
