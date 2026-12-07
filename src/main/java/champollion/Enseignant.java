@@ -5,7 +5,7 @@ package champollion;
  * et son emploi du temps.
  */
 public class Enseignant extends Personne {
-
+    //q,zakakna
     // TODO : rajouter les autres méthodes présentes dans le diagramme UML
 
     public Enseignant(String nom, String email) {
