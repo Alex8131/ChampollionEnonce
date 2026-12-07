@@ -1,11 +1,14 @@
 package champollion;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Un enseignant est caractérisé par les informations suivantes : son nom, son adresse email, et son service prévu,
  * et son emploi du temps.
  */
 public class Enseignant extends Personne {
-    //q,zakakna
+    private List<ServicePrevu> servicesPrevus = new ArrayList<>();
     // TODO : rajouter les autres méthodes présentes dans le diagramme UML
 
     public Enseignant(String nom, String email) {
@@ -21,8 +24,15 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevues() {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+       double totalEquivalentTD = 0.0;
+
+    for (ServicePrevu service : servicesPrevus) {
+        totalEquivalentTD += service.getVolumeCM() * 1.5
+                           + service.getVolumeTD() * 1.0
+                           + service.getVolumeTP() * 0.75;
+    }
+
+    return (int) Math.round(totalEquivalentTD);
     }
 
     /**
@@ -35,8 +45,17 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevuesPourUE(UE ue) {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        double totalEquivalentTD = 0.0;
+
+        for (ServicePrevu service : servicesPrevus) {
+            if (ue.equals(service.getUe())) {
+                totalEquivalentTD += service.getVolumeCM() * 1.5
+                                    + service.getVolumeTD() * 1.0
+                                    + service.getVolumeTP() * 0.75;
+            }
+        }
+
+        return (int) Math.round(totalEquivalentTD);
     }
 
     /**
@@ -48,8 +67,7 @@ public class Enseignant extends Personne {
      * @param volumeTP le volume d'heures de TP
      */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+       servicesPrevus.add(new ServicePrevu(this, ue, volumeCM, volumeTD, volumeTP));
     }
 
 }
